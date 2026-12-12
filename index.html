@@ -2,778 +2,103 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>Monthsary Quest</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Monthsary</title>
 <style>
-  :root{
-    --bg:#1a1033; --panel:#2a1b54; --pink:#ff4f8b; --yellow:#ffd93d;
-    --cyan:#4de1ff; --green:#5dff8a; --white:#fff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;background:var(--bg);color:var(--white);
-    font-family:'Press Start 2P',monospace;overflow:hidden;touch-action:manipulation}
-  body::before{ /* scanlines */
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);
-  }
-  #stars{position:fixed;inset:0;z-index:0}
-  #game{position:relative;z-index:1;max-width:480px;height:100%;margin:0 auto;padding:16px;
-    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-  .screen{display:none;width:100%;animation:pop .35s ease-out}
-  .screen.active{display:block}
-  @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-  h1{font-size:22px;line-height:1.5;color:var(--pink);text-shadow:3px 3px 0 #000,0 0 18px var(--pink)}
-  h2{font-size:14px;line-height:1.6;color:var(--yellow);text-shadow:2px 2px 0 #000;margin-bottom:14px}
-  p,.small{font-size:10px;line-height:1.9}
-  .box{background:var(--panel);border:4px solid var(--white);box-shadow:6px 6px 0 #000;
-    padding:14px;margin:14px 0}
-  .btn{font-family:inherit;font-size:12px;color:#000;background:var(--yellow);
-    border:4px solid #000;box-shadow:0 6px 0 #b8941a,0 6px 0 4px #000;padding:14px 18px;margin-top:14px;
-    cursor:pointer;text-transform:uppercase}
-  .btn:active{transform:translateY(5px);box-shadow:0 1px 0 #b8941a,0 1px 0 4px #000}
-  .btn.pink{background:var(--pink);box-shadow:0 6px 0 #b02d5e,0 6px 0 4px #000;color:#fff}
-  .blink{animation:blink 1s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .bounce{display:inline-block;animation:bounce 1s ease-in-out infinite}
-  @keyframes bounce{50%{transform:translateY(-10px)}}
-  .big{font-size:56px}
-
-  /* player cards */
-  .cards{display:flex;gap:10px;justify-content:center}
-  .card{flex:1;background:var(--panel);border:4px solid var(--white);padding:12px 6px;box-shadow:4px 4px 0 #000}
-  .card .av{font-size:40px;margin-bottom:8px}
-  .card .nm{font-size:11px;color:var(--cyan);margin-bottom:8px;word-break:break-word}
-  .bar{height:12px;background:#000;border:2px solid #fff;margin:6px 0;position:relative;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;transition:width 1.5s steps(14)}
-  .hp i{background:var(--pink)} .mp i{background:var(--cyan)}
-  .lvl{color:var(--yellow);font-size:10px;margin-top:8px}
-
-  /* quests */
-  .quest{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel);
-    border:4px solid #555;padding:12px;margin:10px 0;cursor:pointer;font-size:10px;line-height:1.7;color:#aaa}
-  .quest .ic{font-size:26px;filter:grayscale(1)}
-  .quest.done{border-color:var(--green);color:#fff}
-  .quest.done .ic{filter:none}
-  .quest .tt{color:var(--yellow);display:block;margin-bottom:4px}
-  .quest .tx{display:none}
-  .quest.done .tx{display:block}
-  .quest.done .lock{display:none}
-
-  /* mini game */
-  #hud{display:flex;justify-content:space-between;font-size:10px;margin-bottom:8px}
-  canvas#cv{width:100%;max-width:340px;aspect-ratio:340/440;background:#120a26;
-    border:4px solid #fff;box-shadow:6px 6px 0 #000;touch-action:none;image-rendering:pixelated}
-
-  /* letter */
-  #letter{min-height:150px;text-align:left;font-size:10px;line-height:2.1;white-space:pre-wrap}
-  .cursor::after{content:"█";animation:blink 1s steps(2) infinite}
-  #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
-  .xp{color:var(--green)}
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:linear-gradient(160deg,#ffd6e0,#ff8fab); font-family:Georgia,serif;
+         text-align:center; overflow-x:hidden; }
+  .card { background:#fff; margin:20px; padding:32px 24px; max-width:340px; border-radius:20px;
+          box-shadow:0 10px 30px rgba(0,0,0,.15); }
+  h1 { color:#d6336c; margin-top:0; }
+  p { line-height:1.6; color:#444; }
+  button { background:#d6336c; color:#fff; border:0; padding:12px 28px; border-radius:30px; font-size:16px; }
+  #message { display:none; }
+  .heart { position:fixed; bottom:-40px; font-size:24px; animation:float 4s linear forwards; pointer-events:none; }
+  #surprise { animation:pop .8s ease-out; }
+  @keyframes pop { 0% { transform:scale(.2) rotate(-10deg); opacity:0; } 70% { transform:scale(1.08); opacity:1; } 100% { transform:scale(1); } }
+  @keyframes float { to { transform:translateY(-110vh) rotate(30deg); opacity:0; } }
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<canvas id="confetti"></canvas>
+<div class="card" id="intro">
+  <div style="font-size:72px">🎁</div>
+  <h1>Happy 8th monthsarry, lovee lovee koo! </h1>
+  <button id="reveal">Open it</button>
+</div>
 
-<div id="game">
-
-  <!-- 1. TITLE -->
-  <section class="screen active" id="s-title">
-    <div class="big bounce">💖</div>
-    <h1 style="margin:16px 0 8px">MONTHSARY<br>QUEST</h1>
-    <p id="t-sub" class="xp"></p>
-    <p class="blink" style="margin-top:30px;color:var(--yellow)">- PRESS START -</p>
-    <button class="btn pink" onclick="go('s-players')">▶ Start Game</button>
-    <p class="small" style="margin-top:20px;color:#9d8bd0">1 PLAYER... no wait, 2 PLAYERS 💕</p>
-  </section>
-
-  <!-- 2. PLAYERS -->
-  <section class="screen" id="s-players">
-    <h2>— PLAYER SELECT —</h2>
-    <div class="cards">
-      <div class="card"><div class="av" id="av1"></div><div class="nm" id="n1"></div>
-        <div class="small">HP</div><div class="bar hp"><i data-w="100"></i></div>
-        <div class="small">LOVE</div><div class="bar mp"><i data-w="100"></i></div>
-        <div class="lvl" id="lv1"></div></div>
-      <div class="card"><div class="av" id="av2"></div><div class="nm" id="n2"></div>
-        <div class="small">HP</div><div class="bar hp"><i data-w="100"></i></div>
-        <div class="small">LOVE</div><div class="bar mp"><i data-w="100"></i></div>
-        <div class="lvl" id="lv2"></div></div>
-    </div>
-    <div class="box"><p id="p-msg"></p></div>
-    <button class="btn" onclick="go('s-quests')">Next ▶</button>
-  </section>
-
-  <!-- 3. QUESTS -->
-  <section class="screen" id="s-quests">
-    <h2>— QUEST LOG —</h2>
-    <p class="small" style="margin-bottom:6px">Tap each quest to unlock the memory!</p>
-    <div id="quest-list"></div>
-    <p class="small" id="q-count" style="margin-top:6px;color:var(--cyan)"></p>
-    <button class="btn" id="q-next" style="display:none" onclick="startMini()">⚔ Boss Level ▶</button>
-  </section>
-
-  <!-- 4. MINI GAME -->
-  <section class="screen" id="s-mini">
-    <h2>— BOSS LEVEL —</h2>
-    <div id="hud"><span id="h-score">❤ 0/15</span><span id="h-lives">LIVES ♥♥♥</span></div>
-    <canvas id="cv" width="340" height="440"></canvas>
-    <p class="small" style="margin-top:10px">Catch 💖 · Dodge 💔 · Drag / ← →</p>
-  </section>
-
-  <!-- 5. WIN -->
-  <section class="screen" id="s-win">
-    <div class="big bounce">🏆</div>
-    <h1 style="font-size:18px;margin:12px 0">LEVEL UP!</h1>
-    <p class="xp" id="w-xp"></p>
-    <div class="box"><div id="letter" class="cursor"></div></div>
-    <button class="btn pink" id="w-btn" style="display:none" onclick="replay()">↻ Play Again</button>
-  </section>
-
-  <!-- game over -->
-  <section class="screen" id="s-over">
-    <div class="big">💔</div>
-    <h1 style="font-size:18px;margin:12px 0">GAME OVER</h1>
-    <p>Just kidding, we never lose.<br>Try again, love!</p>
-    <button class="btn" onclick="startMini()">↻ Retry</button>
-  </section>
+<div class="card" id="surprise" style="display:none">
+  <svg viewBox="0 0 200 210" width="180" role="img" aria-label="Purple flower bouquet">
+    <g stroke="#4f8a4b" stroke-width="4" fill="none">
+      <path d="M100 185 L55 70 M100 185 L100 45 M100 185 L145 70 M100 185 L72 105 M100 185 L128 105"/>
+    </g>
+    <g fill="#6aa963">
+      <ellipse cx="50" cy="110" rx="24" ry="10" transform="rotate(35 50 110)"/>
+      <ellipse cx="150" cy="110" rx="24" ry="10" transform="rotate(-35 150 110)"/>
+    </g>
+    <defs>
+      <g id="flower">
+        <g fill="currentColor">
+          <circle cy="-15" r="13"/><circle cx="14" cy="-5" r="13"/><circle cx="9" cy="12" r="13"/>
+          <circle cx="-9" cy="12" r="13"/><circle cx="-14" cy="-5" r="13"/>
+        </g>
+        <circle r="8" fill="#ffe066"/>
+      </g>
+    </defs>
+    <use href="#flower" x="55" y="68" color="#9b5de5"/>
+    <use href="#flower" x="145" y="68" color="#9b5de5"/>
+    <use href="#flower" x="100" y="42" color="#7b2cbf"/>
+    <use href="#flower" x="74" y="102" color="#c8a2ff"/>
+    <use href="#flower" x="126" y="102" color="#c8a2ff"/>
+    <path d="M70 130 L130 130 L108 200 L92 200 Z" fill="#e5d4ff"/>
+    <path d="M100 162 L78 150 L80 174 Z M100 162 L122 150 L120 174 Z" fill="#7b2cbf"/>
+    <circle cx="100" cy="162" r="6" fill="#5a189a"/>
+  </svg>
+  <h1>Flowers for you 💐</h1>
+  <button id="open">Read my message</button>
+  <div id="message">
+    <p id="text"></p>
+  </div>
 </div>
 
 <script>
-/* ================== ✏️ EDIT THIS PART ================== */
-const CONFIG = {
-  player1: "Demar",       // your name
-  player2: "Shine",       // their name
-  avatar1: "🧑",
-  avatar2: "👩",
-  months: 7,                 // which monthsary is it?
-  date:   "November 13",     // the date you celebrate
-  intro:  "Together we cleared another month of the game of life. Ready to see our stats?",
-  memories: [
-    { icon:"💻", title:"First video call",       text:"The day we first saw each other live. Distance didn't feel so far anymore." },
-    { icon:"📱", title:"Late Night Calls", text:"Staying up way too late just talking about everything." },
-    { icon:"😂", title:"Silly Moments",    text:"All the dumb jokes and laughing until it hurts." },
-    { icon:"🌅", title:"The Day We Meet", text:"A future level we're both saving up for! " }
-  ],
-  letter:
-`Happy 7th Monthsary, lovee lovee!
+  // EDIT THESE
+  const name = "lovee lovee";
+  const from = "Demar";
+  const message = `Happy 8th monthsary, ${name}! 💕
 
-Every day with you feels like
-unlocking a new achievement.
-Thank you for being my player 2,
-my favorite person, my best ending.
+Thank you for another month with me. I'm so happy to have you in my life. Thank you for not leaving me, even though we often fight because I can be annoying sometimes. I'm sorry for those times, and I appreciate your patience and love more than you know.
 
-Here's to more levels,
-more memories, and more us.
+I'll try to be better, but I might still be a little annoying, hehe. I love you sooo much lovee lovee,  happy monthsary lovee lovee koo 😚
 
-I love you. Always. 💖`
-};
-/* ======================================================== */
+From your one and only lovee lovee,
+${from}`;
 
-const $ = id => document.getElementById(id);
-const ord = n => n + (n===1 ? " MONTH" : " MONTHS");
+  document.getElementById("reveal").onclick = () => {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("surprise").style.display = "block";
+  };
 
-/* --- setup text --- */
-$("t-sub").textContent = ord(CONFIG.months) + " UNLOCKED! · " + CONFIG.date.toUpperCase();
-$("av1").textContent = CONFIG.avatar1; $("av2").textContent = CONFIG.avatar2;
-$("n1").textContent = CONFIG.player1;  $("n2").textContent = CONFIG.player2;
-$("lv1").textContent = $("lv2").textContent = "LV." + (CONFIG.months + 1);
-$("p-msg").textContent = CONFIG.intro;
-$("w-xp").textContent = "+" + (CONFIG.months * 1000) + " XP · ACHIEVEMENT: " + ord(CONFIG.months) + " TOGETHER";
-
-/* --- screens --- */
-function go(id){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-  $(id).classList.add("active");
-  beep(660,.08);
-  if(id==="s-players") setTimeout(()=>document.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%"),100);
-  if(id==="s-quests") buildQuests();
-}
-
-/* --- tiny 8-bit sounds --- */
-let actx;
-function beep(freq=440,dur=.1,type="square"){
-  try{
-    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
-    const o=actx.createOscillator(), g=actx.createGain();
-    o.type=type;o.frequency.value=freq;g.gain.value=.05;
-    o.connect(g);g.connect(actx.destination);o.start();
-    g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+dur);
-    o.stop(actx.currentTime+dur);
-  }catch(e){}
-}
-function jingle(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.15),i*120));}
-
-/* --- quests --- */
-let doneQuests = new Set();
-function buildQuests(){
-  const list = $("quest-list"); list.innerHTML = "";
-  CONFIG.memories.forEach((m,i)=>{
-    const d = document.createElement("div");
-    d.className = "quest" + (doneQuests.has(i) ? " done":"");
-    d.innerHTML = `<span class="ic">${m.icon}</span><div><span class="tt">${m.title} <span class="lock">🔒</span></span><span class="tx">${m.text}</span></div>`;
-    d.onclick = ()=>{
-      if(!doneQuests.has(i)){doneQuests.add(i);d.classList.add("done");jingle();updateQ();}
-    };
-    list.appendChild(d);
-  });
-  updateQ();
-}
-function updateQ(){
-  const n=doneQuests.size, t=CONFIG.memories.length;
-  $("q-count").textContent = `QUESTS: ${n}/${t}`;
-  $("q-next").style.display = n===t ? "inline-block":"none";
-}
-
-/* --- mini game: catch hearts --- */
-const cv = $("cv"), cx = cv.getContext("2d");
-const W=cv.width, H=cv.height, GOAL=15;
-let hearts, px, score, lives, running=false, spawnT, last;
-const keys = {};
-
-function startMini(){
-  go("s-mini");
-  hearts=[]; px=W/2; score=0; lives=3; spawnT=0; last=performance.now(); running=true;
-  hud(); requestAnimationFrame(loop);
-}
-function hud(){
-  $("h-score").textContent = `❤ ${score}/${GOAL}`;
-  $("h-lives").textContent = "LIVES " + "♥".repeat(Math.max(lives,0));
-}
-function loop(t){
-  if(!running) return;
-  const dt = Math.min((t-last)/1000,.05); last=t;
-  if(keys.ArrowLeft) px-=300*dt;
-  if(keys.ArrowRight) px+=300*dt;
-  px = Math.max(30,Math.min(W-30,px));
-
-  spawnT -= dt;
-  if(spawnT<=0){
-    spawnT = .55 + Math.random()*.4;
-    hearts.push({x:20+Math.random()*(W-40),y:-20,
-      v:110+Math.random()*80+score*5, bad:Math.random()<.28});
-  }
-  hearts.forEach(h=>h.y+=h.v*dt);
-
-  const by=H-40;
-  hearts = hearts.filter(h=>{
-    if(h.y>by-12 && h.y<by+20 && Math.abs(h.x-px)<34){
-      if(h.bad){lives--;beep(120,.25,"sawtooth");}
-      else{score++;beep(880,.08);}
-      hud(); return false;
-    }
-    return h.y<H+20;
-  });
-
-  draw();
-  if(score>=GOAL){running=false;win();return;}
-  if(lives<=0){running=false;go("s-over");return;}
-  requestAnimationFrame(loop);
-}
-function draw(){
-  cx.clearRect(0,0,W,H);
-  cx.font="26px serif";cx.textAlign="center";cx.textBaseline="middle";
-  hearts.forEach(h=>cx.fillText(h.bad?"💔":"💖",h.x,h.y));
-  cx.font="40px serif";
-  cx.fillText("🧺",px,H-36);
-}
-function moveTo(clientX){
-  const r = cv.getBoundingClientRect();
-  px = (clientX-r.left)/r.width*W;
-}
-cv.addEventListener("pointermove",e=>moveTo(e.clientX));
-cv.addEventListener("pointerdown",e=>{moveTo(e.clientX);cv.setPointerCapture(e.pointerId);});
-addEventListener("keydown",e=>{keys[e.key]=true;});
-addEventListener("keyup",e=>{keys[e.key]=false;});
-
-/* --- win + typed letter --- */
-function win(){
-  go("s-win"); jingle(); setTimeout(jingle,600); confettiBurst();
-  const text = CONFIG.letter.replace("{months}",CONFIG.months);
-  const el = $("letter"); el.textContent=""; el.classList.add("cursor");
-  $("w-btn").style.display="none";
-  let i=0;
-  const iv = setInterval(()=>{
-    el.textContent = text.slice(0,++i);
-    if(i%3===0) beep(900,.02);
-    if(i>=text.length){clearInterval(iv);el.classList.remove("cursor");$("w-btn").style.display="inline-block";}
-  },45);
-}
-function replay(){doneQuests.clear();go("s-title");}
-
-/* --- starfield background --- */
-const sc=$("stars"), sx=sc.getContext("2d");
-let stars=[];
-function sizeStars(){
-  sc.width=innerWidth;sc.height=innerHeight;
-  stars=Array.from({length:70},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,
-    s:Math.random()*2+1,v:Math.random()*20+8}));
-}
-sizeStars();addEventListener("resize",sizeStars);
-(function tick(){
-  sx.clearRect(0,0,sc.width,sc.height);
-  sx.fillStyle="#fff";
-  stars.forEach(s=>{
-    s.y+=s.v/60; if(s.y>sc.height){s.y=0;s.x=Math.random()*sc.width;}
-    sx.globalAlpha=.4+Math.random()*.4;
-    sx.fillRect(s.x,s.y,s.s,s.s);
-  });
-  requestAnimationFrame(tick);
-})();
-
-/* --- confetti --- */
-const cc=$("confetti"), cfx=cc.getContext("2d");
-let bits=[];
-function confettiBurst(){
-  cc.width=innerWidth;cc.height=innerHeight;
-  const cols=["#ff4f8b","#ffd93d","#4de1ff","#5dff8a","#fff"];
-  for(let i=0;i<140;i++) bits.push({x:cc.width/2,y:cc.height/3,
-    vx:(Math.random()-.5)*14,vy:Math.random()*-14-2,
-    c:cols[i%cols.length],s:Math.random()*6+4,life:140});
-  (function f(){
-    cfx.clearRect(0,0,cc.width,cc.height);
-    bits=bits.filter(b=>b.life-->0);
-    bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.35;cfx.fillStyle=b.c;cfx.fillRect(b.x,b.y,b.s,b.s);});
-    if(bits.length) requestAnimationFrame(f); else cfx.clearRect(0,0,cc.width,cc.height);
-  })();
-}
+  document.getElementById("open").onclick = function () {
+    this.style.display = "none";
+    document.getElementById("message").style.display = "block";
+    const text = document.getElementById("text");
+    text.style.whiteSpace = "pre-line";
+    const chars = Array.from(message);
+    let i = 0;
+    const typing = setInterval(() => {
+      text.textContent += chars[i++];
+      if (i >= chars.length) clearInterval(typing);
+    }, 40);
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = "❤️";
+      h.style.left = Math.random() * 90 + "vw";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }, 300);
+  };
 </script>
-</body>
-</html>  </div>
-
-                <p id="totalMonthsText" class="mt-6 text-amber-200/90 font-subcursive text-xl md:text-2xl">
-                    Creating endless memories together...
-                </p>
-            </div>
-        </section>
-
-        <!-- SURPRISE 1: INTERACTIVE WAX SEAL LOVE LETTER -->
-        <section class="w-full flex flex-col items-center">
-            <div class="text-center mb-8">
-                <span class="text-rose-400 text-xs tracking-widest uppercase font-semibold">Surprise #1</span>
-                <h2 class="font-serif-title text-3xl md:text-4xl text-amber-200 mt-1">A Sealed Love Letter</h2>
-                <p class="text-xs md:text-sm text-pink-200/70 mt-1">Click the wax seal below to open your letter</p>
-            </div>
-
-            <div class="relative w-full max-w-xl">
-                <div id="envelopeCard" class="glass-card rounded-3xl p-8 md:p-12 text-center transition-all duration-700 relative overflow-hidden border border-amber-500/30 shadow-2xl">
-                    
-                    <!-- Closed Envelope View -->
-                    <div id="envelopeClosed" class="flex flex-col items-center justify-center py-8">
-                        <div class="mb-6 relative">
-                            <i class="fas fa-envelope-open-text text-6xl text-rose-400/40"></i>
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <i class="fas fa-heart text-amber-400 text-xl animate-pulse"></i>
-                            </div>
-                        </div>
-                        <p class="font-serif-title text-xl text-amber-100 mb-6 italic">"To My Dearest Love, On Our Special Day..."</p>
-                        
-                        <button id="openLetterBtn" class="wax-seal w-20 h-20 rounded-full flex flex-col items-center justify-center cursor-pointer text-amber-200 font-bold text-xs tracking-wider border-2 border-amber-400/50 group">
-                            <i class="fas fa-crown text-base mb-1 text-amber-300 group-hover:scale-110 transition-transform"></i>
-                            <span>OPEN</span>
-                        </button>
-                    </div>
-
-                    <!-- Opened Letter Content -->
-                    <div id="envelopeOpened" class="hidden text-left transition-all duration-700">
-                        <div class="border-b border-amber-500/30 pb-4 mb-6 flex justify-between items-center">
-                            <span class="font-cursive text-3xl text-amber-300">My Dearest Love,</span>
-                            <span class="text-xs text-rose-300/70 italic"><i class="fas fa-calendar-alt mr-1"></i> Today & Always</span>
-                        </div>
-                        
-                        <div class="space-y-4 font-serif-title text-sm md:text-base text-pink-100/90 leading-relaxed max-h-96 overflow-y-auto pr-2">
-                            <p>
-                                Happy 6th Monthsary My Lovee, 
-                            </p>
-                            <p>
-                                Another month has passed, and somehow I fall for you even more.
-                            </p>
-                            <p>
-                                Thank you so much for always being by my side and for always choosing us, no matter what happens. Through all the good days and the tough days, we always find a way to make everything okay. You never give up on us, and that means everything to me.
-                            </p>
-                            <p>
-                                I may not be perfect, but I promise to keep choosing you today, tomorrow, and every month after.
-                            </p>
-                            <p class="font-subcursive text-2xl text-amber-200 text-right pt-4">
-                                Forever & Always Yours, <br>
-                                <span class="text-rose-400">❤️ Demar</span>
-                            </p>
-                        </div>
-
-                        <div class="mt-8 pt-4 border-t border-amber-500/20 text-center">
-                            <button id="closeLetterBtn" class="px-5 py-2 rounded-full glass-gold text-xs text-amber-200 hover:text-white transition-all">
-                                <i class="fas fa-undo mr-1"></i> Re-seal Letter
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- SURPRISE 2: POLAROID MEMORY GALLERY CAROUSEL -->
-        <section class="w-full">
-            <div class="text-center mb-10">
-                <span class="text-rose-400 text-xs tracking-widest uppercase font-semibold">Surprise #2</span>
-                <h2 class="font-serif-title text-3xl md:text-4xl text-amber-200 mt-1">Our Moments & Memories</h2>
-                <p class="text-xs md:text-sm text-pink-200/70 mt-1">Snapshots of the love story we continue to write together</p>
-            </div>
-
-            <div class="relative max-w-2xl mx-auto px-4">
-                <div id="polaroidContainer" class="polaroid rounded-lg text-slate-800 relative transform rotate-1 transition-all duration-500">
-                    <div class="relative aspect-video sm:aspect-[4/3] bg-slate-900 rounded overflow-hidden shadow-inner group">
-                        <img id="carouselImg" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80" alt="Romantic Memory" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/2b0918/d4af37?text=Our+Special+Memory'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                    </div>
-                    <div class="pt-4 pb-1 text-center">
-                        <p id="carouselCaption" class="font-subcursive text-2xl md:text-3xl text-rose-950 font-bold">
-                            "When our eyes first met..."
-                        </p>
-                        <p id="carouselDate" class="text-xs text-slate-500 font-sans tracking-wide mt-1">
-                            Memory #1
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Navigation Controls -->
-                <div class="flex items-center justify-between mt-8 max-w-xs mx-auto">
-                    <button id="prevSlideBtn" class="w-12 h-12 rounded-full glass-card border border-amber-500/40 text-amber-300 hover:text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
-                        <i class="fas fa-chevron-left text-lg"></i>
-                    </button>
-                    <div id="carouselDots" class="flex gap-2"></div>
-                    <button id="nextSlideBtn" class="w-12 h-12 rounded-full glass-card border border-amber-500/40 text-amber-300 hover:text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
-                        <i class="fas fa-chevron-right text-lg"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- SURPRISE 3: SECRET LOVE VOUCHER CARDS -->
-        <section class="w-full">
-            <div class="text-center mb-10">
-                <span class="text-rose-400 text-xs tracking-widest uppercase font-semibold">Surprise #3</span>
-                <h2 class="font-serif-title text-3xl md:text-4xl text-amber-200 mt-1">Love Vouchers & Coupons</h2>
-                <p class="text-xs md:text-sm text-pink-200/70 mt-1">Click each card to redeem your special surprise voucher!</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Voucher Cards -->
-                <div class="voucher-card glass-card rounded-2xl p-6 cursor-pointer border border-amber-500/20 hover:border-amber-400/60 transition-all duration-300 transform hover:-translate-y-2 relative group overflow-hidden">
-                    <div class="voucher-front flex flex-col items-center text-center py-6">
-                        <div class="w-16 h-16 rounded-full bg-rose-900/40 border border-amber-500/30 flex items-center justify-center mb-4 text-amber-300 group-hover:scale-110 transition-transform">
-                            <i class="fas fa-ticket text-2xl"></i>
-                        </div>
-                        <h3 class="font-serif-title text-lg text-amber-200">Movie Night Pass</h3>
-                        <p class="text-xs text-rose-300/60 mt-2">Click to Redeem</p>
-                    </div>
-                    <div class="voucher-back hidden text-center py-4 flex flex-col items-center justify-center min-h-[160px]">
-                        <i class="fas fa-film text-rose-400 text-2xl mb-2"></i>
-                        <p class="font-serif-title text-sm text-amber-100 font-semibold">"Valid for 1 Movie Night of your choice with unlimited cuddles! 🤔"</p>
-                        <span class="mt-3 text-[10px] bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full uppercase tracking-wider">Redeemed ❤️</span>
-                    </div>
-                </div>
-
-                <div class="voucher-card glass-card rounded-2xl p-6 cursor-pointer border border-amber-500/20 hover:border-amber-400/60 transition-all duration-300 transform hover:-translate-y-2 relative group overflow-hidden">
-                    <div class="voucher-front flex flex-col items-center text-center py-6">
-                        <div class="w-16 h-16 rounded-full bg-rose-900/40 border border-amber-500/30 flex items-center justify-center mb-4 text-amber-300 group-hover:scale-110 transition-transform">
-                            <i class="fas fa-hand-holding-heart text-2xl"></i>
-                        </div>
-                        <h3 class="font-serif-title text-lg text-amber-200">Relaxing Massage Pass</h3>
-                        <p class="text-xs text-rose-300/60 mt-2">Click to Redeem</p>
-                    </div>
-                    <div class="voucher-back hidden text-center py-4 flex flex-col items-center justify-center min-h-[160px]">
-                        <i class="fas fa-spa text-rose-400 text-2xl mb-2"></i>
-                        <p class="font-serif-title text-sm text-amber-100 font-semibold">"Valid for a 30-minute full back & shoulder massage from me 🤭."</p>
-                        <span class="mt-3 text-[10px] bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full uppercase tracking-wider">Redeemed ❤️</span>
-                    </div>
-                </div>
-
-                <div class="voucher-card glass-card rounded-2xl p-6 cursor-pointer border border-amber-500/20 hover:border-amber-400/60 transition-all duration-300 transform hover:-translate-y-2 relative group overflow-hidden">
-                    <div class="voucher-front flex flex-col items-center text-center py-6">
-                        <div class="w-16 h-16 rounded-full bg-rose-900/40 border border-amber-500/30 flex items-center justify-center mb-4 text-amber-300 group-hover:scale-110 transition-transform">
-                            <i class="fas fa-kiss-wink-heart text-2xl"></i>
-                        </div>
-                        <h3 class="font-serif-title text-lg text-amber-200">Sweet Kiss Pass</h3>
-                        <p class="text-xs text-rose-300/60 mt-2">Click to Redeem</p>
-                    </div>
-                    <div class="voucher-back hidden text-center py-4 flex flex-col items-center justify-center min-h-[160px]">
-                        <i class="fas fa-kiss-wink-heart text-rose-400 text-2xl mb-2"></i>
-                        <p class="font-serif-title text-sm text-amber-100 font-semibold">"a sweet kiss waiting for you in person 😘."</p>
-                        <span class="mt-3 text-[10px] bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full uppercase tracking-wider">Redeemed ❤️</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SURPRISE 4: "WHY I LOVE YOU" JAR -->
-        <section class="w-full">
-            <div class="text-center mb-10">
-                <span class="text-rose-400 text-xs tracking-widest uppercase font-semibold">Surprise #4</span>
-                <h2 class="font-serif-title text-3xl md:text-4xl text-amber-200 mt-1">The "Why I Love You" Jar</h2>
-                <p class="text-xs md:text-sm text-pink-200/70 mt-1">Click the jar to pull out a sweet reason</p>
-            </div>
-
-            <div class="max-w-xl mx-auto glass-card rounded-3xl p-8 border border-amber-500/30 text-center">
-                <div class="mb-6 flex justify-center">
-                    <button id="drawReasonBtn" class="w-28 h-36 rounded-2xl glass-gold border-2 border-amber-400/50 flex flex-col items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xl group">
-                        <i class="fas fa-jar text-4xl text-amber-300 mb-2 group-hover:rotate-12 transition-transform"></i>
-                        <span class="font-serif-title text-xs text-amber-200 font-semibold uppercase tracking-wider">Draw Note</span>
-                    </button>
-                </div>
-
-                <div class="bg-black/40 border border-rose-900/40 rounded-2xl p-6 min-h-[100px] flex items-center justify-center">
-                    <p id="reasonText" class="font-serif-title text-base md:text-lg text-amber-100 italic transition-opacity duration-300">
-                        "Tap the jar above to reveal a special reason why you mean the world to me..."
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SURPRISE 5: GRAND CELEBRATION CLIMAX BUTTON -->
-        <section class="w-full text-center py-4">
-            <div class="glass-card rounded-3xl p-8 md:p-12 border border-amber-500/30 max-w-xl mx-auto relative overflow-hidden">
-                <h2 class="font-serif-title text-2xl md:text-3xl text-amber-200 mb-3">
-                    Ready for a Grand Finale?
-                </h2>
-                <p class="text-xs md:text-sm text-pink-200/80 mb-8">
-                    Press the heart button below to shower our love with magical confetti!
-                </p>
-
-                <button id="grandCelebrationBtn" class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 text-white font-serif-title font-semibold text-lg shadow-lg hover:shadow-rose-600/50 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 mx-auto group">
-                    <i class="fas fa-heart text-xl group-hover:animate-ping"></i>
-                    <span>Send Love Explosion!</span>
-                    <i class="fas fa-sparkles text-amber-300"></i>
-                </button>
-            </div>
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="text-center text-xs text-rose-300/50 pb-12">
-            <p class="font-subcursive text-2xl text-amber-300/80 mb-2">I love you more with every passing day.</p>
-            <p>© Created with Endless Love for Our Special Monthsary ❤️</p>
-        </footer>
-
-    </div>
-
-    <script>
-        /* 1. FLOATING HEART PARTICLES CANVAS */
-        const canvas = document.getElementById('particleCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class HeartParticle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = canvas.height + Math.random() * 50;
-                this.size = Math.random() * 12 + 6;
-                this.speedY = Math.random() * 1.5 + 0.5;
-                this.opacity = Math.random() * 0.6 + 0.2;
-                this.color = ['#e63946', '#ffb703', '#ff4d6d', '#ff8fa3'][Math.floor(Math.random() * 4)];
-            }
-            update() {
-                this.y -= this.speedY;
-                this.x += Math.sin(this.y * 0.02) * 0.5;
-                if (this.y < -20) this.reset();
-            }
-            draw() {
-                ctx.save();
-                ctx.globalAlpha = this.opacity;
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                const topCurveHeight = this.size * 0.3;
-                ctx.moveTo(this.x, this.y + topCurveHeight);
-                ctx.bezierCurveTo(this.x, this.y, this.x - this.size / 2, this.y, this.x - this.size / 2, this.y + topCurveHeight);
-                ctx.bezierCurveTo(this.x - this.size / 2, this.y + (this.size + topCurveHeight) / 2, this.x, this.y + this.size, this.x, this.y + this.size);
-                ctx.bezierCurveTo(this.x, this.y + (this.size + topCurveHeight) / 2, this.x + this.size / 2, this.y + topCurveHeight, this.x + this.size / 2, this.y + topCurveHeight);
-                ctx.bezierCurveTo(this.x + this.size / 2, this.y, this.x, this.y, this.x, this.y + topCurveHeight);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = Math.min(Math.floor(window.innerWidth / 25), 45);
-            for (let i = 0; i < count; i++) particles.push(new HeartParticle());
-        }
-        initParticles();
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        /* 2. WEB AUDIO SYNTHESIZER (MUSIC PLAYBACK) */
-        let audioCtx = null;
-        let isPlaying = false;
-        let melodyTimer = null;
-
-        const musicToggleBtn = document.getElementById('musicToggleBtn');
-        const musicIcon = document.getElementById('musicIcon');
-        const musicStatusSub = document.getElementById('musicStatusSub');
-        const musicWave = document.getElementById('musicWave');
-
-        const notes = [261.63, 329.63, 392.00, 523.25, 293.66, 349.23, 440.00, 587.33, 220.00, 261.63, 329.63, 440.00];
-
-        function playTone(freq, duration) {
-            if (!audioCtx) return;
-            try {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0, audioCtx.currentTime);
-                gain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 0.1);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {}
-        }
-
-        function startMelody() {
-            let idx = 0;
-            melodyTimer = setInterval(() => {
-                if (!isPlaying) return;
-                playTone(notes[idx], 1.8);
-                idx = (idx + 1) % notes.length;
-            }, 600);
-        }
-
-        musicToggleBtn.addEventListener('click', () => {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-
-            if (!isPlaying) {
-                isPlaying = true;
-                musicIcon.className = "fas fa-pause text-sm";
-                musicStatusSub.textContent = "Playing Romantic Melody";
-                musicWave.classList.remove('opacity-50');
-                startMelody();
-            } else {
-                isPlaying = false;
-                musicIcon.className = "fas fa-music text-sm";
-                musicStatusSub.textContent = "Click to Play Sound";
-                musicWave.classList.add('opacity-50');
-                if (melodyTimer) clearInterval(melodyTimer);
-            }
-        });
-
-        /* 3. DAYS TOGETHER COUNTER */
-        const startDateInput = document.getElementById('startDateInput');
-        function updateTimer() {
-            const startDate = new Date(startDateInput.value);
-            const now = new Date();
-            let diff = Math.max(0, now - startDate);
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / (1000 * 60)) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
-
-            document.getElementById('daysCount').textContent = String(days).padStart(3, '0');
-            document.getElementById('hoursCount').textContent = String(hours).padStart(2, '0');
-            document.getElementById('minutesCount').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('secondsCount').textContent = String(seconds).padStart(2, '0');
-
-            const months = (days / 30.44).toFixed(1);
-            document.getElementById('totalMonthsText').textContent = `That's ~${months} wonderful months of love & laughter!`;
-        }
-        document.getElementById('updateDateBtn').addEventListener('click', updateTimer);
-        setInterval(updateTimer, 1000);
-        updateTimer();
-
-        /* 4. WAX SEAL LETTER */
-        document.getElementById('openLetterBtn').addEventListener('click', () => {
-            document.getElementById('envelopeClosed').classList.add('hidden');
-            document.getElementById('envelopeOpened').classList.remove('hidden');
-            confetti({ particleCount: 30, spread: 60, origin: { y: 0.6 } });
-        });
-
-        document.getElementById('closeLetterBtn').addEventListener('click', () => {
-            document.getElementById('envelopeOpened').classList.add('hidden');
-            document.getElementById('envelopeClosed').classList.remove('hidden');
-        });
-
-        /* 5. POLAROID GALLERY CAROUSEL */
-        const carouselData = [
-            { img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80", caption: "When our eyes first meet...", date: "Memory #1" },
-            { img: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80", caption: "Late night talks & endless laughs", date: "Memory #2" },
-            { img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=80", caption: "Every day with you feels magical", date: "Memory #3" }
-        ];
-
-        let currentSlide = 0;
-        const carouselDots = document.getElementById('carouselDots');
-        carouselData.forEach((_, idx) => {
-            const dot = document.createElement('button');
-            dot.className = `w-3 h-3 rounded-full transition-all ${idx === 0 ? 'bg-amber-400 w-6' : 'bg-rose-900/60'}`;
-            carouselDots.appendChild(dot);
-        });
-
-        function updateSlide(idx) {
-            currentSlide = idx;
-            const item = carouselData[currentSlide];
-            document.getElementById('carouselImg').src = item.img;
-            document.getElementById('carouselCaption').textContent = `"${item.caption}"`;
-            document.getElementById('carouselDate').textContent = item.date;
-        }
-
-        document.getElementById('prevSlideBtn').addEventListener('click', () => {
-            updateSlide((currentSlide - 1 + carouselData.length) % carouselData.length);
-        });
-        document.getElementById('nextSlideBtn').addEventListener('click', () => {
-            updateSlide((currentSlide + 1) % carouselData.length);
-        });
-
-        /* 6. VOUCHERS */
-        document.querySelectorAll('.voucher-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const front = card.querySelector('.voucher-front');
-                const back = card.querySelector('.voucher-back');
-                front.classList.toggle('hidden');
-                back.classList.toggle('hidden');
-            });
-        });
-
-        /* 7. LOVE REASON JAR */
-        const reasonsList = [
-            "Your beautiful smile brighter than the sun.",
-            "How gentle and caring you are with my heart.",
-            "The silly moments and random laughs we share.",
-            "How safe and loved I feel when I'm with you.",
-            "You make me feel special without even trying..",
-            "Because I can be myself around you..",
-            "Your laugh is my favorite sound.",
-            "You make me feel comfortable and safe..",
-            "You care about me.",
-            "I love You Simply because it's you. You're my favorite person in the world."
-        ];
-        document.getElementById('drawReasonBtn').addEventListener('click', () => {
-            const reason = reasonsList[Math.floor(Math.random() * reasonsList.length)];
-            document.getElementById('reasonText').textContent = `"${reason}"`;
-        });
-  
-        
-
-        /* 8. GRAND CELEBRATION CONFETTI */
-        document.getElementById('grandCelebrationBtn').addEventListener('click', () => {
-            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-        });
-    </script>
 </body>
 </html>
